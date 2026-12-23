@@ -1,39 +1,63 @@
-# Markdown Viewer
+<p align="center"><img src="docs/icon.svg" width="104" alt="Markdown Viewer icon: the same page as text on the left and finished on the right"></p>
 
-A small offline Windows app for reading and editing Markdown files. Editor on the left, live preview on the right.
+<h1 align="center">Markdown Viewer</h1>
 
-## Download
+<p align="center">Read and edit <code>.md</code> files on Windows, with a live preview beside the text.</p>
 
-**[Download MarkdownViewer.exe](https://github.com/yaqzans/markdown-viewer/releases/latest/download/MarkdownViewer.exe)** (about 14 MB, one file)
+<p align="center"><a href="https://github.com/yaqzans/markdown-viewer/releases/latest/download/MarkdownViewer.exe"><b>Download for Windows (14 MB)</b></a><br>
+One file, nothing to install. Windows 10 and 11.<br>
+<a href="https://yaqzans.github.io/markdown-viewer/">See the website and try it in your browser</a></p>
 
-Double-click it. Nothing to install, no internet needed. It uses the Edge WebView2 engine that comes with Windows 10 and 11.
+<p align="center"><img src="docs/shots/split-dark.png" width="860" alt="Markdown Viewer with the text of a trail guide on the left and the finished page on the right"></p>
 
-Windows SmartScreen may warn the first time because the exe is not signed. Click **More info**, then **Run anyway**.
+## What it is for
 
-## Features
+A `.md` file opened in Notepad is full of `#`, `**` and `|` symbols. This app shows it as the finished page, and lets
+you edit it at the same time.
 
-- Editor with line numbers and markdown syntax colouring
-- Live preview with GitHub-style rendering: tables, task lists, code blocks with syntax colours
-- **Open** a `.md` file, drag one onto the window, or use **Open with > MarkdownViewer.exe** in Explorer
-- **Reload** (Ctrl+R / F5) re-reads the file from disk after you edit it somewhere else, keeping your place
-- **Save** (Ctrl+S) and **Save as** (Ctrl+Shift+S), keeping the file's line endings; unsaved edits show in the title
-- **Export PDF** saves a real `.pdf` file: preview only, always light theme, full length
-- **Copy** the markdown, **Reset** to the sample
-- **Sync scroll** works both ways and follows the content: the paragraph at the top of the editor is the one at the top of the preview
-- **Click a word in the preview** to jump to it in the markdown and highlight it
-- Draggable divider between the panes, **Hide editor** for a full-width preview
-- **Dark mode** (on by default)
-- Remembers your last text, dark mode and divider position
-- Open several files at once: each window is independent
+Have a PDF or a Word file instead? [Markdown Converter](https://github.com/yaqzans/markdown-converter-app) turns
+those into Markdown.
+
+## Install
+
+1. [Download MarkdownViewer.exe](https://github.com/yaqzans/markdown-viewer/releases/latest/download/MarkdownViewer.exe) and double-click it.
+2. The first time, Windows may say it protected your PC, because the app is not signed with a paid certificate. Click
+   **More info**, then **Run anyway**.
+
+## What it does
+
+- **Live preview** that looks like GitHub: tables, task lists and coloured code blocks.
+- **Scrolls together.** Both sides stay on the same paragraph, whichever one you scroll.
+- **Click a word** in the preview to find it in the text.
+- **Export PDF** saves the finished page, always on white.
+- **Hide editor** when you only want to read. Dark mode is on by default and can be switched off.
+- **Opens your way:** Open, drag a file in, or **Open with** in Explorer. Each file gets its own window.
+- **Saves with care:** unsaved changes show in the title, and it asks before throwing them away.
+- **Works offline.** No account, no tracking, and your files stay on your computer.
+
+| Shortcut | |
+|---|---|
+| Ctrl+O | Open |
+| Ctrl+S | Save |
+| Ctrl+Shift+S | Save as |
+| Ctrl+R or F5 | Reload the file from disk, keeping your place |
+
+<p align="center"><img src="docs/shots/preview-light.png" width="860" alt="The editor hidden and the preview filling the window in light mode"></p>
 
 ## Build from source
 
 ```
 py -3.11 -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\pyinstaller --noconfirm --onefile --windowed --name MarkdownViewer --add-data "index.html;." --add-data "vendor;vendor" app.py
+.venv\Scripts\pyinstaller --noconfirm --onefile --windowed --name MarkdownViewer --icon icon.ico --add-data "index.html;." --add-data "vendor;vendor" app.py
 ```
 
-The exe lands in `dist\`. `index.html` also works on its own in a browser (Export PDF then uses the print dialog).
+The exe lands in `dist\`. `app.py` is the window and the file handling, `index.html` is everything you see. The page
+also works on its own in a browser.
 
-Bundled libraries in `vendor/`: marked 12.0.2, DOMPurify 3.1.6, highlight.js 11.9.0, CodeMirror 5.65.16.
+`docs/` is the website. `docs/demo/` is a copy of `index.html` and `vendor/`, so copy them over again when they change.
+
+## Licence
+
+[MIT](LICENSE). The libraries in `vendor/` keep their own licences: marked 12.0.2, DOMPurify 3.1.6, highlight.js 11.9.0
+and CodeMirror 5.65.16.
