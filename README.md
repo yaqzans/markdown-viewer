@@ -8,7 +8,7 @@
 One file, nothing to install. Windows 10 and 11.<br>
 <a href="https://yaqzans.github.io/markdown-viewer/">See the website and try it in your browser</a></p>
 
-<p align="center"><img src="docs/shots/split-dark.png" width="860" alt="Markdown Viewer with the text of a trail guide on the left and the finished page on the right"></p>
+<p align="center"><a href="https://yaqzans.github.io/markdown-viewer/"><img src="docs/demo.webp" width="860" alt="Demo: typing Markdown while the finished page builds up beside it, clicking a word to find it, hiding the editor, light mode"></a></p>
 
 ## What it is for
 
@@ -42,7 +42,10 @@ those into Markdown.
 | Ctrl+Shift+S | Save as |
 | Ctrl+R or F5 | Reload the file from disk, keeping your place |
 
-<p align="center"><img src="docs/shots/preview-light.png" width="860" alt="The editor hidden and the preview filling the window in light mode"></p>
+<p align="center">
+<img src="docs/shots/click.png" width="430" alt="Click a word in the page and it lights up in the text">
+<img src="docs/shots/preview-light.png" width="430" alt="The editor hidden, the page filling the window in light mode">
+</p>
 
 ## Build from source
 

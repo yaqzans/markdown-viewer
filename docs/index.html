@@ -4,147 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markdown Viewer: read and edit .md files on Windows</title>
-<meta name="description" content="A free Windows app for reading and editing Markdown files, with a live preview. One 14 MB file, no install, works offline.">
-<meta property="og:title" content="Markdown Viewer">
-<meta property="og:description" content="Read and edit .md files on Windows, with a live preview. One file, no install.">
-<meta property="og:image" content="https://yaqzans.github.io/markdown-viewer/shots/split-dark.png">
+<meta name="description" content="A free Windows app that shows Markdown files as finished pages and lets you edit them. One 14 MB file, no install, works offline.">
+<meta property="og:title" content="Markdown Viewer: read and edit .md files on Windows">
+<meta property="og:description" content="A free Windows app that shows Markdown files as finished pages and lets you edit them. One 14 MB file, no install, works offline.">
+<meta property="og:image" content="https://yaqzans.github.io/markdown-viewer/shots/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
 <style>
-:root{--ink:#14202e;--sub:#4d5d70;--line:#d5dfeb;--blue:#1f6feb;--navy:#0d1a2e;--paper:#f7faff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid #4c9aff;outline-offset:3px}
+body{margin:0;font:17.5px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink)}
+a{color:var(--link)}
+img,video,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-.split{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
-.half{padding:26px 56px 64px;display:flex;flex-direction:column}
-.raw{background:var(--navy);color:#dbe7f7}
-.raw>*,.done>*{width:100%;max-width:520px}
-.raw>*{margin-left:auto}
-.top{display:flex;align-items:center;gap:22px;min-height:40px;font-size:15.5px}
-.top a{color:inherit;text-decoration:none}
-.top a:hover{text-decoration:underline}
-.brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:17px}
-.brand img{width:34px;height:34px}
-.done .top{justify-content:flex-end}
-.mid{margin-top:auto;margin-bottom:auto;padding-top:44px}
-pre.src{font:17px/1.75 Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.src b{color:#4c9aff}
-.src i{font-style:normal;color:#8fa6c4}
-h1{font-size:54px;line-height:1.08;letter-spacing:-1.2px;margin:0 0 20px}
-h2{font-size:34px;line-height:1.2;letter-spacing:-.5px;margin:0 0 14px;text-wrap:balance}
-.lead{font-size:20px;color:var(--sub);margin:0 0 30px}
-.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:9px}
-.btn:hover{background:#175bc4}
-.small{color:var(--sub);font-size:15px;margin:14px 0 0}
-section{padding:84px 0 0}
-section p{color:var(--sub);max-width:64ch;margin:0 0 14px}
-.frame{border:1px solid #22354f;border-radius:12px;overflow:hidden;background:#0d1117;margin-top:28px;box-shadow:0 24px 60px rgba(13,26,46,.18)}
-.frame iframe{display:block;width:100%;height:640px;border:0}
-.two{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
-.two img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
-dl{display:grid;grid-template-columns:210px 1fr;margin:26px 0 0;border-top:1px solid var(--line)}
-dt,dd{margin:0;padding:15px 0;border-bottom:1px solid var(--line)}
-dt{font-weight:600}
-dd{color:var(--sub)}
-kbd{font:14px Consolas,monospace;background:#e6eefa;border-radius:5px;padding:2px 7px;color:var(--ink);white-space:nowrap}
-.sib{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px}
-.sib img{width:60px;height:60px}
-.sib p{margin:2px 0 0}
-footer{margin-top:84px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--sub);font-size:15px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+nav a{color:inherit;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600}
+.brand img{width:36px;height:36px}
+.links{display:flex;gap:26px;font-size:15.5px}
+h1{font-size:62px;line-height:1.05;letter-spacing:-1.6px;margin:0 0 20px;text-wrap:balance}
+h2{font-size:40px;line-height:1.14;letter-spacing:-.8px;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 14px}
+.lead{font-size:21px;line-height:1.5;margin:0 0 30px}
+.btn{display:inline-block;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;padding:15px 27px;border-radius:10px;border:1px solid transparent}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor;font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.meta{font-size:15px;margin:16px 0 0;opacity:.8}
+.feat{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center;padding:96px 0 0}
+.feat.flip{grid-template-columns:1.2fr .8fr}
+.feat.flip .text{order:2}
+.text p,.sub{color:var(--sub);max-width:46ch}
+.sec{padding:96px 0 0}
+.win{margin:0;border-radius:11px;overflow:hidden;background:#1b1b1d;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 34px 80px rgba(10,14,30,.32)}
+.win .bar{display:flex;align-items:center;gap:9px;height:36px;padding:0 0 0 12px;background:#2b2b2e;color:#dcdce0;font-size:13px}
+.win .bar{white-space:nowrap}
+.win .bar img{width:17px;height:17px}
+.win .bar svg{margin-left:auto;width:132px;height:36px;flex:none}
+.win>img,.win video{display:block;width:100%;height:auto}
+.play{position:relative}
+.play button{position:absolute;right:12px;bottom:12px;border:0;border-radius:99px;padding:6px 13px;font:13px "Segoe UI",sans-serif;background:rgba(0,0,0,.62);color:#fff;cursor:pointer}
+.spec{width:100%;border-collapse:collapse;margin-top:22px}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid var(--line)}
+.spec th{width:230px;font-weight:600}
+.spec td{color:var(--sub)}
+.cta{text-align:center;padding:120px 0 90px}
+.cta>img{width:100px;height:100px}
+.cta h2{margin:20px 0 10px}
+.cta p{color:var(--sub);margin-bottom:28px}
+.cta .btns{justify-content:center}
+.sib{color:var(--sub);margin-top:34px!important}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding:28px 0 46px}
 @media (max-width:860px){
-  .split,.two{grid-template-columns:1fr}
-  .split{min-height:0}
-  .half{padding:20px 22px 40px}
-  .raw>*,.done>*{max-width:none;margin-left:0}
-  .raw{padding-bottom:26px}
-  .mid{padding-top:22px}
-  pre.src{font-size:15px;margin-bottom:0}
-  .done .top{display:none}
-  h1{font-size:40px}
-  h2{font-size:28px}
   .wrap{padding:0 22px}
-  section{padding-top:60px}
-  dl{grid-template-columns:1fr}
-  dt{border:0;padding-bottom:0}
-  dd{padding-top:2px}
+  h1{font-size:42px;letter-spacing:-1px}
+  h2{font-size:30px}
+  .lead{font-size:19px}
+  .links a:not(:last-child){display:none}
+  .feat,.feat.flip{grid-template-columns:1fr;gap:32px;padding-top:72px}
+  .feat.flip .text{order:0}
+  .sec{padding-top:72px}
+  .spec th,.spec td{display:block;width:auto;padding-right:0}
+  .spec td{border:0;padding-top:0}
+  .spec th{padding-bottom:2px}
+  .cta{padding:84px 0 64px}
+}
+
+:root{--bg:#f6f9ff;--ink:#13202f;--sub:#4c5c70;--line:#d3deec;--link:#1a62d6;--btn:#1f6feb;--btnink:#fff;--navy:#0d1a2e}
+.split{background:linear-gradient(90deg,var(--navy) 50%,var(--bg) 50%)}
+.halves{display:grid;grid-template-columns:1fr 1fr}
+.raw{color:#dbe7f7;padding-right:56px}
+.done{padding-left:56px}
+.done nav{justify-content:flex-end;min-height:80px}
+.raw nav{min-height:80px}
+.mid{padding:46px 0 60px}
+.raw pre{max-width:46ch}
+.below{margin-top:-1px}
+pre.src{font:19px/1.75 Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.src b{color:#58a2ff}.src i{font-style:normal;color:#8ba3c3}
+.hero-win{max-width:1060px;margin:0 auto}
+.below{background:linear-gradient(90deg,var(--navy) 50%,var(--bg) 50%) top/100% 55% no-repeat}
+.crop{display:block;border-radius:12px;box-shadow:0 24px 60px rgba(13,26,46,.28);height:auto;width:100%}
+.paper{background:#dfe8f6;border-radius:18px;padding:44px 44px 0;overflow:hidden;height:500px}
+.paper img{display:block;width:100%;max-width:470px;margin:0 auto;height:auto;box-shadow:0 12px 40px rgba(13,26,46,.22)}
+.band{background:var(--navy);color:#eaf1fb;margin-top:110px;padding:84px 0 92px}
+.band .sub{color:#a9bcd6;max-width:62ch}
+.band .win{margin-top:30px}
+.band iframe{display:block;width:100%;height:620px;border:0;background:#0d1117}
+kbd{font:14.5px Consolas,monospace;background:#e2ebf9;border-radius:5px;padding:2px 7px;color:var(--ink);white-space:nowrap}
+@media (max-width:860px){
+ .split{background:none}.halves{grid-template-columns:1fr}
+ .raw{background:var(--navy);margin:0 -22px;padding:0 22px}.raw .mid{padding:10px 0 34px}
+ pre.src{font-size:15.5px}.done{padding:0}.done nav{display:none}.done .mid{padding:40px 0 44px}
+ .below{background:none}.paper{padding:26px 26px 0;height:360px}
 }
 </style>
 </head>
 <body>
-<header class="split">
-  <div class="half raw">
-    <div class="top"><a class="brand" href="./"><img src="icon.svg" alt="">Markdown Viewer</a></div>
+<header>
+<div class="split"><div class="wrap halves">
+  <div class="raw">
+    <nav><a class="brand" href="./"><img src="icon.svg" alt="">Markdown Viewer</a></nav>
     <pre class="src mid" aria-hidden="true"><b># Markdown, readable.</b>
 
-Open a .md file and see it **finished**,
-not full of symbols. Edit on the left,
-read on the right.
+Open a .md file and see it **finished**, not full of symbols. Change something and the page follows as you type.
 
 <i>[Download for Windows](MarkdownViewer.exe)</i></pre>
   </div>
-  <div class="half done">
-    <div class="top"><a href="#try">Try it</a><a href="#features">Features</a><a href="https://github.com/yaqzans/markdown-viewer">GitHub</a></div>
+  <div class="done">
+    <nav><div class="links"><a href="#features">Features</a><a href="#try">Try it</a><a href="#specs">Specs</a><a href="https://github.com/yaqzans/markdown-viewer">GitHub</a></div></nav>
     <div class="mid">
       <h1>Markdown, readable.</h1>
-      <p class="lead">Open a .md file and see it <strong>finished</strong>, not full of symbols. Edit on the left, read on the right.</p>
-      <a class="btn" href="https://github.com/yaqzans/markdown-viewer/releases/latest/download/MarkdownViewer.exe">Download for Windows</a>
-      <p class="small">Free. One 14 MB file, nothing to install. Windows 10 and 11.</p>
+      <p class="lead">Open a .md file and see it <strong>finished</strong>, not full of symbols. Change something and the page follows as you type.</p>
+      <div class="btns"><a class="btn" href="https://github.com/yaqzans/markdown-viewer/releases/latest/download/MarkdownViewer.exe">Download for Windows</a><a class="btn ghost" href="#try">Try it here</a></div>
+      <p class="meta">Free. One 14 MB file, nothing to install.</p>
     </div>
   </div>
+</div></div>
+<div class="below"><div class="wrap"><div class="hero-win"><figure class="win "><div class="bar"><img src="icon.svg" alt="">Trail guide.md - Markdown Viewer<svg viewBox="0 0 132 36" fill="none" stroke="#c9c9ce" aria-hidden="true"><path d="M17 18h10M61 13h10v10H61zM105 13l10 10M115 13l-10 10"/></svg></div><div class="play"><video src="demo.mp4" poster="shots/poster.jpg" width="1740" height="1034" autoplay muted loop playsinline aria-label="Typing a trail guide in Markdown while the finished page builds up beside it, then clicking a word to find it, hiding the editor and switching to light mode"></video><button type="button">Pause</button></div></figure></div></div></div>
 </header>
-
-<main class="wrap">
-  <section id="try">
-    <h2>Try it here first</h2>
-    <p>This is the app itself, running in your browser. Type in the text, or click the word <strong>Kingfishers</strong> in the finished page and watch it find the spot.</p>
-    <div class="frame"><iframe id="demo" src="demo/index.html" title="Markdown Viewer running in the browser" loading="lazy"></iframe></div>
-    <p class="small">The Windows app adds what a browser can't do: saving to your own file, reloading it from disk and one-click PDF export.</p>
+<main>
+<div class="wrap" id="features">
+  <section class="feat">
+    <div class="text"><h2>Click a word, find it.</h2><p>Spotted a typo in the finished page? Click the word and it lights up in the text, ready to fix. Both sides also scroll together, so you never lose your place.</p></div>
+    <img class="crop" src="shots/click.png" width="1300" height="540" loading="lazy" alt="The word Kingfishers clicked in the preview and highlighted in the text">
   </section>
-
-  <section class="two">
-    <div>
-      <h2>Just want to read?</h2>
-      <p>Hide the editor and the page takes the whole window, in light or dark. Export PDF saves exactly that page, always on white.</p>
-    </div>
-    <img src="shots/preview-light.png" width="1800" height="1170" loading="lazy" alt="The preview filling the window in light mode, with a checklist, a table and code">
+  <section class="feat flip">
+    <div class="text"><h2>Or just read.</h2><p>Hide the editor and the page takes the whole window, in light or dark. Tables, checklists and code look the way they do on GitHub.</p></div>
+    <figure class="win "><div class="bar"><img src="icon.svg" alt="">Trail guide.md - Markdown Viewer<svg viewBox="0 0 132 36" fill="none" stroke="#c9c9ce" aria-hidden="true"><path d="M17 18h10M61 13h10v10H61zM105 13l10 10M115 13l-10 10"/></svg></div><img src="shots/preview-light.png" width="1800" height="1170" loading="lazy" alt="The preview alone in light mode, with a checklist, a table and coloured code"></figure>
   </section>
-
-  <section id="features">
-    <h2>What it does</h2>
-    <dl>
-      <dt>Scrolls together</dt><dd>Both sides stay on the same paragraph, whichever one you scroll.</dd>
-      <dt>Click to find</dt><dd>Click a word in the preview and it lights up in the text.</dd>
-      <dt>Looks like GitHub</dt><dd>Tables, task lists and coloured code blocks.</dd>
-      <dt>Opens your way</dt><dd>Drag a file in, use Open, or pick the app under Open with in Explorer. Each file gets its own window.</dd>
-      <dt>Saves with care</dt><dd>Unsaved changes show in the title, and it asks before throwing them away.</dd>
-      <dt>Shortcuts</dt><dd><kbd>Ctrl+O</kbd> open, <kbd>Ctrl+S</kbd> save, <kbd>Ctrl+Shift+S</kbd> save as, <kbd>Ctrl+R</kbd> reload from disk</dd>
-      <dt>Private</dt><dd>No account and no tracking. It works offline and your files stay on your computer.</dd>
-    </dl>
+  <section class="feat">
+    <div class="text"><h2>Send it as a PDF.</h2><p>One click turns the page into a clean PDF: always on white, no menus and no editor, whatever mode you were working in.</p></div>
+    <div class="paper"><img src="shots/pdf.png" loading="lazy" alt="The same trail guide as a PDF page"></div>
   </section>
-
-  <section>
-    <h2>The first time you open it</h2>
-    <p>Windows may say it protected your PC, because the app isn't signed with a paid certificate. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The <a href="https://github.com/yaqzans/markdown-viewer">full source code</a> is on GitHub if you want to check it or build it yourself.</p>
-  </section>
-
-  <section>
-    <div class="sib">
-      <img src="converter-icon.svg" alt="">
-      <div><strong>Have a PDF or Word file instead?</strong><p><a href="https://yaqzans.github.io/markdown-converter-app/">Markdown Converter</a> turns it into Markdown.</p></div>
-    </div>
-  </section>
-  <footer>Made by <a href="https://github.com/yaqzans">yaqzans</a>. MIT licence.</footer>
-</main>
+</div>
+<section class="band" id="try"><div class="wrap">
+  <h2>Try the real thing.</h2>
+  <p class="sub">This is the app itself, running in your browser. Type in the text, or click <strong>Kingfishers</strong> in the finished page.</p>
+  <figure class="win "><div class="bar"><img src="icon.svg" alt="">Markdown Viewer<svg viewBox="0 0 132 36" fill="none" stroke="#c9c9ce" aria-hidden="true"><path d="M17 18h10M61 13h10v10H61zM105 13l10 10M115 13l-10 10"/></svg></div><iframe id="demo" src="demo/index.html" title="Markdown Viewer running in the browser" loading="lazy"></iframe></figure>
+  <p class="sub" style="margin:18px 0 0">The Windows app adds what a browser can't: saving to your own file, reloading it from disk and one-click PDF.</p>
+</div></section>
+<div class="wrap">
+  <section class="sec" id="specs"><h2>Specs</h2><table class="spec"><tr><th>Version</th><td>1.4.0, released 22 October 2026</td></tr><tr><th>Size</th><td>14 MB, one file</td></tr><tr><th>Runs on</th><td>Windows 10 and 11</td></tr><tr><th>Opens</th><td>.md, .markdown and .txt, by dragging, with Open, or with Open with in Explorer. Each file gets its own window.</td></tr><tr><th>Shortcuts</th><td><kbd>Ctrl+O</kbd> open, <kbd>Ctrl+S</kbd> save, <kbd>Ctrl+Shift+S</kbd> save as, <kbd>Ctrl+R</kbd> reload from disk</td></tr><tr><th>Saving</th><td>Unsaved changes show in the title, and it asks before throwing them away</td></tr><tr><th>Internet</th><td>Not needed. No account and no tracking, and your files stay on your computer.</td></tr><tr><th>First start</th><td>Windows may say it protected your PC, because the app has no paid certificate. Click More info, then Run anyway. The <a href="https://github.com/yaqzans/markdown-viewer">source code</a> is open if you want to check it first.</td></tr><tr><th>Price</th><td>Free</td></tr><tr><th>Licence</th><td>MIT</td></tr></table></section>
+  <section class="cta"><img src="icon.svg" alt=""><h2>Give your notes a proper page.</h2><p>Free, open source, works offline.</p><div class="btns"><a class="btn" href="https://github.com/yaqzans/markdown-viewer/releases/latest/download/MarkdownViewer.exe">Download for Windows</a></div>
+  <p class="sib">Have a PDF or Word file instead? <a href="https://yaqzans.github.io/markdown-converter-app/">Markdown Converter</a> turns it into Markdown.</p></section>
+  <footer>Made by <a href="https://github.com/yaqzans">yaqzans</a>.</footer>
+</div></main>
+<script>
+document.querySelectorAll('.play').forEach(p=>{const v=p.querySelector('video'),b=p.querySelector('button');
+const set=()=>b.textContent=v.paused?'Play':'Pause';v.onplay=v.onpause=set;b.onclick=()=>v.paused?v.play():v.pause();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}set()});
+</script>
 <script>
 // open the demo on a fuller document than the app's own sample
-const demo = document.getElementById('demo');
-async function fill() {
-  const md = await (await fetch('demo/guide.md')).text();
-  demo.contentWindow.show('Trail guide.md', md);
-}
-demo.addEventListener('load', fill);
+const demo=document.getElementById('demo');
+demo.addEventListener('load',async()=>{const md=await (await fetch('demo/guide.md')).text();demo.contentWindow.show('Trail guide.md',md)});
 </script>
 </body>
 </html>
